@@ -21,7 +21,7 @@ npm install
 # Set up environment variables
 cp .env.example .env
 # Edit .env and add your Anthropic API key:
-# VITE_ANTHROPIC_API_KEY=sk-ant-...
+# ANTHROPIC_API_KEY=sk-ant-...
 
 # Start the dev server
 npm run dev
@@ -116,10 +116,10 @@ Edit `src/config/personas.js`:
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `VITE_ANTHROPIC_API_KEY` | Yes | Anthropic API key for Claude |
+| `ANTHROPIC_API_KEY` | Yes | Server-side Anthropic API key for `/api/anthropic` proxy |
 
 ## Notes
 
-- The app calls the Claude API directly from the browser using `anthropic-dangerous-direct-browser-access`. This is intentional for demo purposes but should use a backend proxy in production.
+- All Claude API calls are routed through the server-side `/api/anthropic` proxy (`api/anthropic.js` on Vercel and Vite dev middleware locally) so `ANTHROPIC_API_KEY` is never exposed to the browser.
 - SEC EDGAR API is free and requires no key (just a User-Agent header).
 - API calls use exponential backoff for rate limiting.

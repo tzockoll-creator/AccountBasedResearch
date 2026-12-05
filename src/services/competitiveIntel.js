@@ -6,7 +6,7 @@
  * press releases, and partnership announcements.
  */
 
-const API_URL = 'https://api.anthropic.com/v1/messages';
+const API_URL = '/api/anthropic';
 const MODEL = 'claude-haiku-4-5-20251001';
 
 const TARGET_TOOLS = [
@@ -85,8 +85,6 @@ Remember: Output ONLY the JSON object, nothing else.`;
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true',
       },
       signal: controller.signal,
       body: JSON.stringify({

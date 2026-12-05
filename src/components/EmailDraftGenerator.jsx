@@ -19,7 +19,7 @@ const TEMPLATES = [
   },
 ];
 
-const API_URL = 'https://api.anthropic.com/v1/messages';
+const API_URL = '/api/anthropic';
 const MODEL = 'claude-haiku-4-5-20251001';
 
 function buildEmailPrompt(template, research, persona, competitiveIntel) {
@@ -118,8 +118,6 @@ export default function EmailDraftGenerator({ research, persona, competitiveInte
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true',
         },
         signal: controller.signal,
         body: JSON.stringify({

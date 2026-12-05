@@ -38,8 +38,8 @@ Respond with ONLY valid JSON:
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-dangerous-direct-browser-access': 'true'
+      'anthropic-version': '2023-06-01',
+      'x-api-key': apiKey
     },
     body: JSON.stringify({
       model: JUDGE_MODEL,

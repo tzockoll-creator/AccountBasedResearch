@@ -67,7 +67,7 @@ cd AccountBasedResearch
 npm install
 
 cp .env.example .env
-# Edit .env and set: VITE_ANTHROPIC_API_KEY=sk-ant-...
+# Edit .env and set (server-side only): ANTHROPIC_API_KEY=sk-ant-...
 
 npm run dev
 ```
@@ -76,7 +76,7 @@ npm run dev
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `VITE_ANTHROPIC_API_KEY` | Yes | Anthropic API key for Claude |
+| `ANTHROPIC_API_KEY` | Yes | Server-side Anthropic API key used by `/api/anthropic` (never use `VITE_` prefix) |
 
 ## Deployment
 
@@ -85,7 +85,7 @@ npm run dev
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/tzockoll-creator/AccountBasedResearch)
 
 1. Click the deploy button or import the repo in Vercel
-2. Add `VITE_ANTHROPIC_API_KEY` as an environment variable
+2. Add `ANTHROPIC_API_KEY` as a server-side environment variable (do NOT prefix with `VITE_`)
 3. Deploy
 
 ### Netlify
@@ -93,7 +93,7 @@ npm run dev
 1. Connect your repo in Netlify
 2. Build command: `npm run build`
 3. Publish directory: `dist`
-4. Add `VITE_ANTHROPIC_API_KEY` in environment variables
+4. Configure a server-side proxy for `/api/anthropic` and add `ANTHROPIC_API_KEY` in server environment variables
 
 ### Manual
 

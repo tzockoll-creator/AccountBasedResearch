@@ -4,8 +4,8 @@
  */
 
 export const API_CONFIG = {
-  /** Anthropic messages endpoint */
-  url: 'https://api.anthropic.com/v1/messages',
+  /** Server-side proxy endpoint for Anthropic messages (keeps API key off the client) */
+  url: '/api/anthropic',
 
   /** Model used for all research calls */
   model: 'claude-haiku-4-5-20251001',

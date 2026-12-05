@@ -9,21 +9,10 @@ import { API_CONFIG, RETRY_CONFIG } from '../config/appConfig';
 import { buildResearchPrompt, buildWarmLeadsPrompt } from '../prompts/researchPrompt';
 import type { ProductConfig, CompanyResearchResult, WarmLeadsResult } from '../types';
 
-function getApiKey(): string {
-  return import.meta.env.VITE_ANTHROPIC_API_KEY || '';
-}
-
 function buildHeaders(): Record<string, string> {
-  const apiKey = getApiKey();
-  const headers: Record<string, string> = {
+  return {
     'Content-Type': 'application/json',
-    'anthropic-version': API_CONFIG.version,
-    'anthropic-dangerous-direct-browser-access': 'true'
   };
-  if (apiKey) {
-    headers['x-api-key'] = apiKey;
-  }
-  return headers;
 }
 
 /**

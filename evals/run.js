@@ -27,7 +27,7 @@ const CASES_DIR = join(EVALS_DIR, 'cases');
 const RESULTS_DIR = join(EVALS_DIR, 'results');
 
 function getApiKey() {
-  const key = process.env.ANTHROPIC_API_KEY || process.env.VITE_ANTHROPIC_API_KEY;
+  const key = process.env.ANTHROPIC_API_KEY;
   if (!key) {
     console.error('Error: Set ANTHROPIC_API_KEY environment variable');
     process.exit(1);
@@ -122,8 +122,8 @@ Remember: Output ONLY the JSON object, nothing else. Quality over quantity — 3
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-dangerous-direct-browser-access': 'true'
+        'anthropic-version': '2023-06-01',
+        'x-api-key': apiKey
       },
       signal: controller.signal,
       body: JSON.stringify({

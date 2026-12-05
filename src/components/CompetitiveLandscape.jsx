@@ -1,5 +1,6 @@
 import React from 'react';
 import { Radar, Shield, Database, BarChart3, Cloud, ExternalLink, Loader2 } from 'lucide-react';
+import { sanitizeUrl } from '../utils/validation';
 
 const toolIcons = {
   'Tableau': BarChart3,
@@ -112,9 +113,9 @@ export default function CompetitiveLandscape({ data, isLoading, error }) {
                       <p className="text-xs mt-1 opacity-80 leading-relaxed">{tool.evidence}</p>
                     </div>
                   </div>
-                  {tool.sourceUrl && (
+                  {sanitizeUrl(tool.sourceUrl) && (
                     <a
-                      href={tool.sourceUrl}
+                      href={sanitizeUrl(tool.sourceUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-shrink-0 p-1 hover:bg-white/10 rounded transition-colors"

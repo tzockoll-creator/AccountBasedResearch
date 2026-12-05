@@ -25,7 +25,7 @@ import { useDebounce } from './hooks/useDebounce';
 import { useResearchCache } from './hooks/useResearchCache';
 import { STRATEGY_PRESET } from './config/defaultProduct';
 import { STORAGE_KEYS } from './config/appConfig';
-import { validateCompanyName } from './utils/validation';
+import { validateCompanyName, sanitizeUrl } from './utils/validation';
 import type {
   ProductConfig as ProductConfigType,
   WarmLeadsResult,
@@ -459,9 +459,9 @@ function AppContent() {
                                   ))}
                                 </div>
                               )}
-                              {filingData.filing.filingUrl && (
+                              {sanitizeUrl(filingData.filing.filingUrl) && (
                                 <a
-                                  href={filingData.filing.filingUrl}
+                                  href={sanitizeUrl(filingData.filing.filingUrl)!}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="text-xs text-indigo-400 hover:text-indigo-300 mt-1 inline-block"

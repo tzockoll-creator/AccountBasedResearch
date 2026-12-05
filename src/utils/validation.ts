@@ -1,5 +1,5 @@
 /**
- * Input validation and environment variable checks.
+ * Input validation, URL sanitization, and environment checks.
  */
 
 import { VALIDATION } from '../config/appConfig';
@@ -27,20 +27,29 @@ export function validateCompanyName(input: string): string | null {
 }
 
 /**
- * Check that required environment variables are present.
- * Call on app startup to fail fast with a clear message.
+ * Sanitize external URLs returned by LLMs or third-party APIs.
+ * Only permits http: and https: protocols to prevent javascript: / data: XSS.
+ */
+export function sanitizeUrl(rawUrl: string | null | undefined): string | null {
+  if (!rawUrl || typeof rawUrl !== 'string') {
+    return null;
+  }
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Startup environment check.
+ * Anthropic API keys are kept strictly server-side in /api/anthropic (ANTHROPIC_API_KEY)
+ * and must never be bundled into the browser via VITE_ env vars.
  */
 export function validateEnv(): { valid: boolean; message: string | null } {
-  const apiKey = import.meta.env.VITE_ANTHROPIC_API_KEY;
-
-  if (!apiKey || apiKey.trim() === '') {
-    return {
-      valid: false,
-      message:
-        'Missing VITE_ANTHROPIC_API_KEY environment variable. ' +
-        'Create a .env file with VITE_ANTHROPIC_API_KEY=sk-ant-... and restart the dev server.',
-    };
-  }
-
   return { valid: true, message: null };
 }

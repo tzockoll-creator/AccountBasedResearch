@@ -4,10 +4,14 @@
 
 import type { WarmLead } from '../types';
 
-/** Escape a value for CSV (handle commas, quotes, newlines) */
+/** Escape a value for CSV (prevent formula injection + handle commas, quotes, newlines) */
 function csvEscape(value: string | number | null | undefined): string {
   if (value === null || value === undefined) return '';
-  const str = String(value);
+  let str = String(value);
+  // Neutralize spreadsheet formula injection (OWASP CSV Injection)
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
   if (str.includes(',') || str.includes('"') || str.includes('\n') || str.includes('\r')) {
     return `"${str.replace(/"/g, '""')}"`;
   }

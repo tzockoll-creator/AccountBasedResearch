@@ -62,9 +62,6 @@ export const detectCompetitiveTools = async (companyName: string): Promise<Compe
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'anthropic-version': API_CONFIG.version,
-        'anthropic-dangerous-direct-browser-access': 'true',
-        'x-api-key': import.meta.env.VITE_ANTHROPIC_API_KEY || ''
       },
       signal: controller.signal,
       body: JSON.stringify({

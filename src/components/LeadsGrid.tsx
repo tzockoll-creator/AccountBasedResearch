@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ExternalLink, MessageSquare, Filter } from 'lucide-react';
 import type { WarmLead } from '../types';
+import { sanitizeUrl } from '../utils/validation';
 
 const SOURCE_STYLES: Record<string, string> = {
   LinkedIn: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
@@ -100,9 +101,9 @@ function LeadCard({ lead, index }: { lead: WarmLead; index: number }) {
       )}
 
       {/* Source URL */}
-      {lead.sourceUrl && (
+      {sanitizeUrl(lead.sourceUrl) && (
         <a
-          href={lead.sourceUrl}
+          href={sanitizeUrl(lead.sourceUrl)!}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-300 transition-colors"
